@@ -21,7 +21,7 @@ venv/
 *.ipynb
 
 # Data / checkpoints
-data/
+/data/
 checkpoints/
 outputs/
 runs/
