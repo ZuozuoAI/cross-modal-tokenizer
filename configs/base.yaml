@@ -1,0 +1,53 @@
+model:
+  audio_encoder:
+    in_channels: 1
+    base_channels: 32
+    channel_mults: [2, 4, 8, 16]
+    strides: [2, 4, 5, 8]
+    embed_dim: 512
+    sample_rate: 16000
+
+  image_encoder:
+    embed_dim: 512
+    img_size: 224
+    patch_size: 16
+    pretrained: false
+    output_patches: true
+
+  text_encoder:
+    d_model: 768
+    nhead: 8
+    num_layers: 6
+    embed_dim: 512
+
+  joint_rvq:
+    shared_dim: 512
+    codebook_size: 1024
+    n_rvq_stages: 8
+
+training:
+  epochs: 100
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 2000
+  grad_clip: 1.0
+  batch_size: 32
+  num_workers: 8
+  device: "cuda"
+  use_amp: true
+  log_interval: 50
+  eval_every: 5
+  checkpoint_dir: "checkpoints/base"
+
+loss:
+  commit_weight: 0.25
+  contrastive_weight: 0.1
+  spectral_weight: 0.5
+  temperature: 0.07
+  recon_loss: "l1"
+
+data:
+  train_jsonl: "data/train.jsonl"
+  val_jsonl: "data/val.jsonl"
+  audio_max_len: 160000
+  text_max_len: 77

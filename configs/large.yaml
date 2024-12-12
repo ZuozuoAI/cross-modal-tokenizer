@@ -1,0 +1,28 @@
+defaults:
+  - base
+
+model:
+  audio_encoder:
+    base_channels: 64
+    channel_mults: [2, 4, 8, 16]
+    embed_dim: 1024
+
+  image_encoder:
+    embed_dim: 1024
+    pretrained: true
+    pretrained_model: "google/vit-large-patch16-224"
+
+  text_encoder:
+    pretrained_name: "roberta-large"
+    embed_dim: 1024
+
+  joint_rvq:
+    shared_dim: 1024
+    codebook_size: 4096
+    n_rvq_stages: 12
+
+training:
+  lr: 1.0e-4
+  batch_size: 16
+  warmup_steps: 5000
+  checkpoint_dir: "checkpoints/large"
