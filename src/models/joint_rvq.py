@@ -33,7 +33,7 @@ class VectorQuantizer(nn.Module):
         embed_sum = encodings.t() @ flat_inputs
         self.embed_avg.mul_(self.decay).add_(embed_sum, alpha=1 - self.decay)
 
-        # Laplace smoothing
+        # Laplace smoothing to avoid division by zero for dead codes
         n_smooth = (self.cluster_size + self.eps) / (self.cluster_size.sum() + self.K * self.eps)
         self.embed = self.embed_avg / n_smooth.unsqueeze(1)
 
