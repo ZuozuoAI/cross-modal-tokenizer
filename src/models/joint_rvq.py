@@ -159,14 +159,14 @@ class CrossModalProjector(nn.Module):
         self.image_out = nn.Linear(shared_dim, image_dim)
         self.text_out = nn.Linear(shared_dim, text_dim)
 
-        self._modality_projs = {
+        self._get_projs = lambda m: {
             "audio": (self.audio_in, self.audio_out),
             "image": (self.image_in, self.image_out),
             "text": (self.text_in, self.text_out),
-        }
+        }[m]
 
     def encode(self, z: torch.Tensor, modality: str, n_active: Optional[int] = None):
-        proj_in, _ = self._modality_projs[modality]
+        proj_in, _ = self._get_projs(modality)
         # z may be (B, D, T) for audio or (B, N, D) for image/text
         if z.dim() == 3 and z.shape[-1] != proj_in.in_features:
             z_proj = proj_in(z.permute(0, 2, 1)).permute(0, 2, 1)
@@ -175,7 +175,7 @@ class CrossModalProjector(nn.Module):
         return self.rvq(z_proj, n_active=n_active)
 
     def decode(self, z_q: torch.Tensor, modality: str) -> torch.Tensor:
-        _, proj_out = self._modality_projs[modality]
+        _, proj_out = self._get_projs(modality)
         if z_q.dim() == 3 and z_q.shape[1] != proj_out.in_features:
             return proj_out(z_q.permute(0, 2, 1)).permute(0, 2, 1)
         return proj_out(z_q)
