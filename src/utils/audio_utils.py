@@ -21,7 +21,7 @@ def save_audio(path: str, waveform: torch.Tensor, sample_rate: int = 16000):
     torchaudio.save(path, waveform.cpu(), sample_rate)
 
 
-def chunk_audio(waveform: torch.Tensor, chunk_len: int, overlap: int = 0) -> torch.Tensor:
+def chunk_audio(waveform: torch.Tensor, chunk_len: int, overlap: int = 0, pad_last: bool = True) -> torch.Tensor:
     """Split waveform into overlapping chunks. Returns (N_chunks, 1, chunk_len)."""
     step = chunk_len - overlap
     chunks = waveform.unfold(-1, chunk_len, step)

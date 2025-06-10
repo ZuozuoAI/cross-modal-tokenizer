@@ -1,0 +1,7 @@
+pytest>=7.0
+pytest-cov
+black
+isort
+flake8
+mypy
+scikit-learn  # for t-SNE visualization
