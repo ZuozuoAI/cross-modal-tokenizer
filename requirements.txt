@@ -10,6 +10,7 @@ pyyaml>=6.0
 einops>=0.6.1
 omegaconf>=2.3.0
 wandb>=0.15.0
+accelerate>=0.28.0  # HuggingFace Accelerate for easier multi-GPU
 tqdm>=4.65.0
 matplotlib>=3.7.0
 pandas>=2.0.0
