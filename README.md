@@ -145,6 +145,7 @@ Evaluated on AudioCaps (audio-text) and MS-COCO (image-text) retrieval benchmark
 - [ ] Streaming inference
 - [ ] Video support
 - [ ] HuggingFace Hub integration
+- [ ] Support for 24kHz audio
 
 ---
 
