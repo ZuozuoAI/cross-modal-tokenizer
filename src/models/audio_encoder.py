@@ -52,6 +52,7 @@ class AudioEncoder(nn.Module):
       frame_rate = sample_rate / prod(strides)
 
     Default config gives 25 Hz frame rate at 16 kHz (stride product = 640).
+    For 24 kHz, increase strides to keep frame rate ~25 Hz: strides=(2, 4, 5, 12).
     """
 
     def __init__(
