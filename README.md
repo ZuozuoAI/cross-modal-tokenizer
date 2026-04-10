@@ -31,6 +31,14 @@ This project grew out of frustration with the complexity of gluing together sepa
 - A production-ready codec
 - A replacement for task-specific tokenizers like BPE for text
 
+
+## What's New
+
+- **2026-02**: AudioEncoder now documents 24kHz stride configuration
+- **2025-12**: Video tokenization design underway
+- **2025-10**: Retrieval evaluation helper added
+- **2025-07**: Full pipeline module connects all components end-to-end
+
 ---
 
 ## Architecture
